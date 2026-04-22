@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Editando cita de {{ cita.mascota }}</h3>
+<form method="post">
+    <div class="mb-3">
+        <label>Mascota</label>
+        <input type="text" name="mascota" value="{{ cita.mascota }}" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label>Propietario</label>
+        <input type="text" name="propietario" value="{{ cita.propietario }}" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label>Especie</label>
+        <input type="text" name="especie" value="{{ cita.especie }}" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label>Fecha</label>
+        <input type="datetime-local" name="fecha" value="{{ cita.fecha.replace(' ', 'T') }}" class="form-control" required>
+    </div>
+    <button type="submit" class="btn btn-verde">Actualizar</button>
+    <a href="{{ url_for('index') }}" class="btn btn-secondary">Volver</a>
+</form>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3">
+    <h3>Proximas citas</h3>
+    <a href="{{ url_for('agendar') }}" class="btn btn-verde">Nueva cita</a>
+</div>
+
+<div class="row">
+    {% for c in citas %}
+    <div class="col-md-4 mb-3">
+        <div class="card tarjeta-cita shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <h4>{{ c.mascota }}</h4>
+                    <span class="badge etiqueta-generico">
+                        {{ c.especie or 'Mascota' }}
+                    </span>
+                </div>
+                <p><strong>Propietario:</strong> {{ c.propietario }}<br>
+                <strong>Fecha:</strong> {{ c.fecha }}</p>
+                <div class="d-flex gap-2">
+                    <a href="{{ url_for('modificar', id=c.id) }}" class="btn btn-amarillo btn-sm w-50">Editar</a>
+                    <a href="{{ url_for('cancelar', id=c.id) }}" class="btn btn-rojo btn-sm w-50" onclick="return confirm('Eliminar esta cita?')">Cancelar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
